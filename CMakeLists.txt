@@ -46,3 +46,25 @@ set_target_properties(Backrooms PROPERTIES
 foreach(shader IN ITEMS layout.vert layout.frag)
     configure_file("shaders/${shader}" "bin/shaders/${shader}" COPYONLY)
 endforeach()
+
+# Copy optional image decals when installed.
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/assets/graffiti-atlas.pgm")
+    add_custom_command(TARGET Backrooms POST_BUILD
+        COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_FILE_DIR:Backrooms>/assets"
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+                "${CMAKE_CURRENT_SOURCE_DIR}/assets/graffiti-atlas.pgm"
+                "$<TARGET_FILE_DIR:Backrooms>/assets/graffiti-atlas.pgm"
+    )
+endif()
+
+option(BACKROOMS_BUILD_TESTS "Build CPU door and scene regression checks" OFF)
+if(BACKROOMS_BUILD_TESTS)
+    enable_testing()
+    add_executable(DoorRegression tests/door_regression.cpp)
+    target_compile_features(DoorRegression PRIVATE cxx_std_17)
+    target_include_directories(DoorRegression PRIVATE
+        $<TARGET_PROPERTY:Backrooms,INCLUDE_DIRECTORIES>
+    )
+    target_link_libraries(DoorRegression PRIVATE glad glfw)
+    add_test(NAME door_and_scene_regression COMMAND DoorRegression)
+endif()
