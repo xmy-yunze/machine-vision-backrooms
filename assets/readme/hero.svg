@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-labelledby="title desc">
+  <title id="title">闭馆后的校园地下层</title>
+  <desc id="desc">C++ 与 OpenGL 第一人称低恐场景。以暗黄墙面、吊顶荧光灯和消失点构成走廊意象，实机截图紧随横幅展示。</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#464532"/>
+      <stop offset="1" stop-color="#292e23"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="1" x2="0.5" y2="0">
+      <stop offset="0" stop-color="#393c2c"/>
+      <stop offset="1" stop-color="#171d16"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#141813"/>
+      <stop offset="0.78" stop-color="#141813" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#141813" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="canvas"><rect width="1200" height="380" rx="8"/></clipPath>
+  </defs>
+  <g clip-path="url(#canvas)">
+    <rect width="1200" height="380" fill="#141813"/>
+    <g id="corridor-illustration">
+      <!-- Perspective geometry echoes the project's tiled corridor, not a game screenshot. -->
+      <path d="M720 0H1200V380H720Z" fill="#20261d"/>
+      <path d="M700 0L963 137H1037L1200 0Z" fill="#242b21"/>
+      <path d="M1200 0L1037 137V238L1200 380Z" fill="url(#wall)"/>
+      <path d="M700 0L963 137V238L700 380Z" fill="#353a2a"/>
+      <path d="M700 380L963 238H1037L1200 380Z" fill="url(#floor)"/>
+      <path d="M963 137H1037V238H963Z" fill="#141b14"/>
+      <g fill="none" stroke="#565a40" stroke-width="1.5" opacity="0.55">
+        <path d="M820 0L980 137M1045 0L1018 137M725 45H1146M821 93H1090M895 124H1054"/>
+        <path d="M820 380L981 238M1115 380L1019 238M749 353H1170M823 312H1122M880 280H1083M923 254H1054"/>
+        <path d="M1200 258L1037 211M700 258L963 211"/>
+      </g>
+      <path d="M880 27H1032L1020 40H902Z" fill="#e3dba7"/>
+      <path d="M951 99H1014L1011 105H959Z" fill="#b3b089"/>
+      <path d="M986 136H1005L1004 139H989Z" fill="#797e60"/>
+      <path d="M1101 222L1158 240V300L1101 265Z" fill="#202a20" stroke="#6a7453" stroke-width="1.5"/>
+      <path d="M1101 222L1134 239V279L1101 265Z" fill="#3f4c36"/>
+      <path d="M1064 155L1084 151L1080 176L1065 174Z" fill="#618362"/>
+    </g>
+    <rect width="830" height="380" fill="url(#fade)"/>
+    <g id="project-title" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+      <rect x="54" y="48" width="5" height="22" fill="#c6b36c"/>
+      <text x="76" y="66" fill="#c6b36c" font-size="22" letter-spacing="2" font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace">CAMPUS AFTER HOURS</text>
+      <text x="54" y="164" fill="#f1edd9" font-size="76" font-weight="650" letter-spacing="2">闭馆后的</text>
+      <text x="54" y="254" fill="#f1edd9" font-size="76" font-weight="650" letter-spacing="2">校园地下层</text>
+      <text x="58" y="308" fill="#c6c8b8" font-size="26">灯还亮着，使用痕迹还在，却看不到人。</text>
+      <text x="58" y="352" fill="#999b8d" font-size="20" font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace">C++17 / OPENGL 3.3 / PROCEDURAL GEOMETRY</text>
+    </g>
+  </g>
+</svg>
